@@ -172,6 +172,56 @@
   .field .hint { display:block; font-size:.75rem; color:var(--muted); margin-top:.35rem; }
   .form-note { color: var(--muted); font-size: .85rem; margin: 1rem 0 0; }
   #contact-form .btn { border:0; cursor:pointer; font:inherit; }
+
+  .gallery-heading {
+    font-size: .95rem; margin: 2.1rem 0 .85rem; color: var(--muted);
+    font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .gallery-heading:first-of-type { margin-top: 0; }
+  .gallery-prints {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 220px;
+    gap: .75rem;
+  }
+  .gallery-prints .wide { grid-column: span 2; }
+  .gallery-prints .tall { grid-row: span 2; }
+  .tile { cursor: zoom-in; }
+  .tile video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    background: #0a0c10;
+  }
+  .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 860px) {
+    .gallery-prints { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+    .gallery-prints .wide { grid-column: span 2; }
+    .gallery-prints .tall { grid-row: span 2; }
+  }
+  #lightbox {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.88);
+    display: none; align-items: center; justify-content: center;
+    padding: 3.5rem 1.5rem 4rem; cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox .lb-media { max-width: min(1100px, 94vw); max-height: 82vh; }
+  #lightbox img, #lightbox video {
+    max-width: min(1100px, 94vw); max-height: 82vh;
+    border-radius: 12px; object-fit: contain;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    cursor: default;
+  }
+  #lightbox .lb-cap {
+    position: absolute; bottom: 1.15rem; left: 1rem; right: 1rem;
+    text-align: center; color: var(--ink); font-size: .95rem;
+  }
+  #lightbox .lb-close {
+    position: absolute; top: .85rem; right: .85rem;
+    background: transparent; border: 1px solid var(--line);
+    color: var(--ink); width: 40px; height: 40px; border-radius: 50%;
+    font-size: 1.4rem; line-height: 1; cursor: pointer;
+  }
+  #lightbox .lb-close:hover { border-color: var(--accent); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -243,14 +293,64 @@
 
     <section id="work">
       <h2 class="section-title">Sample gallery</h2>
-      <p class="section-sub">Industrial small parts — brackets, clamps, fixtures, and prototypes. Sample images for the portfolio.</p>
+      <p class="section-sub">Recent prints from the studio, plus industrial sample parts. Click any piece to view it larger.</p>
+
+      <h3 class="gallery-heading">Recent prints</h3>
+      <div class="gallery gallery-prints">
+        <a class="tile tall" href="images/snowy-owl.jpg" data-caption="Snowy owl — PLA">
+          <img src="images/snowy-owl.jpg" alt="White snowy owl figurine with black feather markings and blue eyes, on a circular perch" loading="lazy" decoding="async" />
+          <span>Snowy owl — PLA</span>
+        </a>
+        <a class="tile tall" href="images/voronoi-dragon.jpg" data-caption="Voronoi dragon — silk PLA">
+          <img src="images/voronoi-dragon.jpg" alt="Purple and blue silk Voronoi lattice dragon figurine" loading="lazy" decoding="async" />
+          <span>Voronoi dragon — silk PLA</span>
+        </a>
+        <a class="tile" href="images/vampire-skull.jpg" data-caption="Vampire skull — PLA">
+          <img src="images/vampire-skull.jpg" alt="Black vampire skull bust with white fangs" loading="lazy" decoding="async" />
+          <span>Vampire skull — PLA</span>
+        </a>
+        <a class="tile" href="images/sea-turtle.jpg" data-caption="Sea turtle — silk PLA">
+          <img src="images/sea-turtle.jpg" alt="Green and aqua silk sea turtle on a black rock base" loading="lazy" decoding="async" />
+          <span>Sea turtle — silk PLA</span>
+        </a>
+        <a class="tile" href="images/dart-frog.jpg" data-caption="Dart frog — silk PLA">
+          <img src="images/dart-frog.jpg" alt="Green, black, and silver silk poison dart frog on a purple rock" loading="lazy" decoding="async" />
+          <span>Dart frog — silk PLA</span>
+        </a>
+        <a class="tile" href="images/axolotl.jpg" data-caption="Articulated axolotl — silk PLA">
+          <img src="images/axolotl.jpg" alt="Pink articulated axolotl with pale blue gills" loading="lazy" decoding="async" />
+          <span>Articulated axolotl — silk PLA</span>
+        </a>
+        <a class="tile tall" href="images/snowy-owl.mp4" data-caption="Snowy owl — walkaround" data-video>
+          <video src="images/snowy-owl.mp4" muted autoplay loop playsinline preload="metadata" aria-label="Walkaround video of the snowy owl print"></video>
+          <span>Snowy owl — video</span>
+        </a>
+        <a class="tile wide" href="images/figurines.jpg" data-caption="Chameleon, Doctor Doom &amp; Genie">
+          <img src="images/figurines.jpg" alt="Blue and yellow chameleon on a rock, voxel-style Doctor Doom, and a blue genie bust on a cloud" loading="lazy" decoding="async" />
+          <span>Chameleon, Doom &amp; Genie</span>
+        </a>
+        <a class="tile" href="images/articulated-cats.jpg" data-caption="Articulated cats — PLA">
+          <img src="images/articulated-cats.jpg" alt="Three articulated black and white cat figures on a wood surface" loading="lazy" decoding="async" style="object-position: 70% 50%" />
+          <span>Articulated cats — PLA</span>
+        </a>
+        <a class="tile" href="images/castle-ornament.jpg" data-caption="Castle ornament — PLA">
+          <img src="images/castle-ornament.jpg" alt="White castle Christmas ornament hanging on a Christmas tree" loading="lazy" decoding="async" />
+          <span>Castle ornament — PLA</span>
+        </a>
+        <a class="tile" href="images/manta-ray-design.jpg" data-caption="Manta ray — design preview">
+          <img src="images/manta-ray-design.jpg" alt="Multicolor blue and white manta ray 3D model, design preview" loading="lazy" decoding="async" />
+          <span>Manta ray — design preview</span>
+        </a>
+      </div>
+
+      <h3 class="gallery-heading">Industrial samples</h3>
       <div class="gallery">
-        <div class="tile big"><img src="images/shelf-bracket.jpg" alt="Shelf bracket" /><span>Shelf bracket</span></div>
-        <div class="tile"><img src="images/cable-clamps.jpg" alt="Cable clamps" /><span>Cable clamp set</span></div>
-        <div class="tile"><img src="images/sensor-mount.jpg" alt="Sensor mount" /><span>Sensor mount</span></div>
-        <div class="tile"><img src="images/corner-braces.jpg" alt="Corner braces" /><span>Corner braces</span></div>
-        <div class="tile"><img src="images/drill-guide.jpg" alt="Drill guide" /><span>Drill guide jig</span></div>
-        <div class="tile"><img src="images/gear-prototype.jpg" alt="Gear prototype" /><span>Gear prototype</span></div>
+        <div class="tile big"><img src="images/shelf-bracket.jpg" alt="Shelf bracket" loading="lazy" decoding="async" /><span>Shelf bracket</span></div>
+        <div class="tile"><img src="images/cable-clamps.jpg" alt="Cable clamps" loading="lazy" decoding="async" /><span>Cable clamp set</span></div>
+        <div class="tile"><img src="images/sensor-mount.jpg" alt="Sensor mount" loading="lazy" decoding="async" /><span>Sensor mount</span></div>
+        <div class="tile"><img src="images/corner-braces.jpg" alt="Corner braces" loading="lazy" decoding="async" /><span>Corner braces</span></div>
+        <div class="tile"><img src="images/drill-guide.jpg" alt="Drill guide" loading="lazy" decoding="async" /><span>Drill guide jig</span></div>
+        <div class="tile"><img src="images/gear-prototype.jpg" alt="Gear prototype" loading="lazy" decoding="async" /><span>Gear prototype</span></div>
       </div>
     </section>
 
@@ -304,5 +404,74 @@
     <div>© 2026 Mechanose</div>
     <div>Custom 3D printing · Central Texas</div>
   </footer>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <img class="lb-img" alt="" />
+    <video class="lb-vid" controls playsinline></video>
+    <div class="lb-cap"></div>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById("lightbox");
+      var img = box.querySelector(".lb-img");
+      var vid = box.querySelector(".lb-vid");
+      var cap = box.querySelector(".lb-cap");
+      var lastFocus = null;
+
+      function close() {
+        box.classList.remove("open");
+        box.hidden = true;
+        vid.pause();
+        vid.removeAttribute("src");
+        img.removeAttribute("src");
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+      function openFrom(tile) {
+        var href = tile.getAttribute("href");
+        var isVid = tile.hasAttribute("data-video") || /\.(mp4|webm|mov)$/i.test(href);
+        cap.textContent = tile.getAttribute("data-caption") || "";
+        lastFocus = tile;
+        if (isVid) {
+          img.style.display = "none";
+          img.removeAttribute("src");
+          vid.style.display = "block";
+          vid.src = href;
+          vid.muted = false;
+          vid.controls = true;
+          vid.play().catch(function () {});
+        } else {
+          vid.pause();
+          vid.style.display = "none";
+          vid.removeAttribute("src");
+          img.style.display = "block";
+          img.src = href;
+          img.alt = (tile.querySelector("img") && tile.querySelector("img").alt) || cap.textContent;
+        }
+        box.hidden = false;
+        box.classList.add("open");
+        document.body.style.overflow = "hidden";
+        box.querySelector(".lb-close").focus();
+      }
+
+      document.querySelectorAll("#work .gallery-prints .tile").forEach(function (tile) {
+        tile.addEventListener("click", function (e) {
+          e.preventDefault();
+          openFrom(tile);
+        });
+      });
+      box.querySelector(".lb-close").addEventListener("click", function (e) {
+        e.stopPropagation();
+        close();
+      });
+      box.addEventListener("click", function (e) {
+        if (e.target === box) close();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && box.classList.contains("open")) close();
+      });
+    })();
+  </script>
 </body>
 </html>
