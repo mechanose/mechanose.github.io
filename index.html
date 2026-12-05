@@ -139,6 +139,11 @@
     display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: start;
   }
   @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+  .about-copy p {
+    color: var(--muted); margin: 0 0 1.15rem; max-width: 42rem;
+    font-size: 1.02rem; line-height: 1.65;
+  }
+  .about-copy p:last-child { margin-bottom: 0; }
   .panel {
     background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem;
   }
@@ -382,9 +387,10 @@
     </section>
 
     <section id="about" class="about">
-      <div>
-        <h2 class="section-title">Of many devices</h2>
-        <p class="section-sub" style="margin-bottom:1rem">Mechanose takes its name from the Greek for clever devices — the spirit of making useful things that didn’t exist until someone invented them.</p>
+      <div class="about-copy" id="name">
+        <h2 class="section-title">The story behind the name</h2>
+        <p>In Homer’s <em>Odyssey</em>, the hero Odysseus has an epithet the Greeks used for only the cleverest minds: <em>polymēchanos</em>, “the man of many devices.” He wasn’t the strongest warrior at Troy, but he was the one who could always find a way out. When a problem had no obvious answer, he invented one. That idea stuck with me: making something useful, beautiful, or a little surprising out of nothing but an idea and some ingenuity.</p>
+        <p>Mechanose comes from that same root. The Greek <em>mēchanos</em> means “a clever device or invention,” the word that eventually gave us “machine” and “mechanical.” I dropped the “many” and kept the heart of it, then gave the spelling a twist of its own. It fits what happens in my workshop: an idea goes in, a printer hums for a few hours, and a clever little device comes out, one layer at a time. Every Mechanose piece is a small invention, made to order and made by hand.</p>
       </div>
       <div class="panel" id="contact">
         <h3 style="margin-top:0">Start a project</h3>
