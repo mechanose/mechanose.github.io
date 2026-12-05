@@ -186,11 +186,27 @@
   .gallery-prints {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 220px;
+    grid-template-rows: none;
     gap: .75rem;
+    align-items: start;
   }
-  .gallery-prints .wide { grid-column: span 2; }
-  .gallery-prints .tall { grid-row: span 2; }
+  .gallery-prints .tile {
+    width: 100%;
+    aspect-ratio: var(--ar, 1);
+    cursor: zoom-in;
+  }
+  .gallery-prints .tile img,
+  .gallery-prints .tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #10151c;
+  }
+  .gallery-prints.is-masonry {
+    grid-auto-rows: 4px;
+    grid-auto-flow: dense;
+  }
   .tile { cursor: zoom-in; }
   .tile video {
     width: 100%; height: 100%; object-fit: cover; display: block;
@@ -198,9 +214,7 @@
   }
   .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (max-width: 860px) {
-    .gallery-prints { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
-    .gallery-prints .wide { grid-column: span 2; }
-    .gallery-prints .tall { grid-row: span 2; }
+    .gallery-prints { grid-template-columns: 1fr 1fr; }
   }
   #lightbox {
     position: fixed; inset: 0; z-index: 100;
@@ -301,64 +315,64 @@
       <p class="section-sub">Recent prints from the studio, plus industrial sample parts. Click any piece to view it larger.</p>
 
       <h3 class="gallery-heading">Recent prints</h3>
-      <div class="gallery gallery-prints">
-        <a class="tile tall" href="images/mechanose-plaque.jpg" data-caption="Mechanose logo plaque, multi-color PLA">
+      <div class="gallery-prints">
+        <a class="tile" href="images/mechanose-plaque.jpg" style="--ar: 1125/1392" data-caption="Mechanose logo plaque, multi-color PLA">
           <img src="images/mechanose-plaque.jpg" alt="Black and yellow Mechanose logo plaque on an oval base that reads 3D Printed Ideas" loading="lazy" decoding="async" />
           <span>Mechanose logo plaque, multi-color PLA</span>
         </a>
-        <a class="tile tall" href="images/snowy-owl.jpg" data-caption="Snowy owl — PLA">
+        <a class="tile" href="images/snowy-owl.jpg" style="--ar: 1280/1600" data-caption="Snowy owl — PLA">
           <img src="images/snowy-owl.jpg" alt="White snowy owl figurine with black feather markings and blue eyes, on a circular perch" loading="lazy" decoding="async" />
           <span>Snowy owl — PLA</span>
         </a>
-        <a class="tile tall" href="images/voronoi-dragon.jpg" data-caption="Voronoi dragon — silk PLA">
+        <a class="tile" href="images/voronoi-dragon.jpg" style="--ar: 1125/1392" data-caption="Voronoi dragon — silk PLA">
           <img src="images/voronoi-dragon.jpg" alt="Purple and blue silk Voronoi lattice dragon figurine" loading="lazy" decoding="async" />
           <span>Voronoi dragon — silk PLA</span>
         </a>
-        <a class="tile" href="images/vampire-skull.jpg" data-caption="Vampire skull — PLA">
+        <a class="tile" href="images/vampire-skull.jpg" style="--ar: 1280/1600" data-caption="Vampire skull — PLA">
           <img src="images/vampire-skull.jpg" alt="Black vampire skull bust with white fangs" loading="lazy" decoding="async" />
           <span>Vampire skull — PLA</span>
         </a>
-        <a class="tile" href="images/sea-turtle.jpg" data-caption="Sea turtle — silk PLA">
+        <a class="tile" href="images/sea-turtle.jpg" style="--ar: 1125/1392" data-caption="Sea turtle — silk PLA">
           <img src="images/sea-turtle.jpg" alt="Green and aqua silk sea turtle on a black rock base" loading="lazy" decoding="async" />
           <span>Sea turtle — silk PLA</span>
         </a>
-        <a class="tile" href="images/dart-frog.jpg" data-caption="Dart frog — silk PLA">
+        <a class="tile" href="images/dart-frog.jpg" style="--ar: 1/1" data-caption="Dart frog — silk PLA">
           <img src="images/dart-frog.jpg" alt="Green, black, and silver silk poison dart frog on a purple rock" loading="lazy" decoding="async" />
           <span>Dart frog — silk PLA</span>
         </a>
-        <a class="tile" href="images/axolotl.jpg" data-caption="Articulated axolotl — silk PLA">
+        <a class="tile" href="images/axolotl.jpg" style="--ar: 1600/1280" data-caption="Articulated axolotl — silk PLA">
           <img src="images/axolotl.jpg" alt="Pink articulated axolotl with pale blue gills" loading="lazy" decoding="async" />
           <span>Articulated axolotl — silk PLA</span>
         </a>
-        <a class="tile tall" href="images/snowy-owl.mp4" data-caption="Snowy owl — walkaround" data-video>
+        <a class="tile" href="images/snowy-owl.mp4" style="--ar: 1080/1920" data-caption="Snowy owl — walkaround" data-video>
           <video src="images/snowy-owl.mp4" muted autoplay loop playsinline preload="metadata" aria-label="Walkaround video of the snowy owl print"></video>
           <span>Snowy owl — video</span>
         </a>
-        <a class="tile wide" href="images/figurines.jpg" data-caption="Chameleon, Doctor Doom &amp; Genie">
+        <a class="tile" href="images/figurines.jpg" style="--ar: 1/1" data-caption="Chameleon, Doctor Doom &amp; Genie">
           <img src="images/figurines.jpg" alt="Blue and yellow chameleon on a rock, voxel-style Doctor Doom, and a blue genie bust on a cloud" loading="lazy" decoding="async" />
           <span>Chameleon, Doom &amp; Genie</span>
         </a>
-        <a class="tile" href="images/chameleon.jpg" data-caption="Chameleon — PLA">
+        <a class="tile" href="images/chameleon.jpg" style="--ar: 1125/1392" data-caption="Chameleon — PLA">
           <img src="images/chameleon.jpg" alt="Blue, yellow, and green chameleon figurine on a dark rock base" loading="lazy" decoding="async" />
           <span>Chameleon — PLA</span>
         </a>
-        <a class="tile" href="images/articulated-cats.jpg" data-caption="Articulated cats — PLA">
-          <img src="images/articulated-cats.jpg" alt="Three articulated black and white cat figures on a wood surface" loading="lazy" decoding="async" style="object-position: 70% 50%" />
+        <a class="tile" href="images/articulated-cats.jpg" style="--ar: 1600/980" data-caption="Articulated cats — PLA">
+          <img src="images/articulated-cats.jpg" alt="Three articulated black and white cat figures on a wood surface" loading="lazy" decoding="async" />
           <span>Articulated cats — PLA</span>
         </a>
-        <a class="tile tall" href="images/cat-christmas-tree.jpg" data-caption="Cat Christmas tree — PLA">
+        <a class="tile" href="images/cat-christmas-tree.jpg" style="--ar: 1125/1392" data-caption="Cat Christmas tree — PLA">
           <img src="images/cat-christmas-tree.jpg" alt="White stacked cat Christmas tree topped with a yellow star" loading="lazy" decoding="async" />
           <span>Cat Christmas tree — PLA</span>
         </a>
-        <a class="tile tall" href="images/swirl-christmas-tree.jpg" data-caption="Swirl Christmas tree — silk PLA">
+        <a class="tile" href="images/swirl-christmas-tree.jpg" style="--ar: 1125/1392" data-caption="Swirl Christmas tree — silk PLA">
           <img src="images/swirl-christmas-tree.jpg" alt="Blue silk swirl Christmas tree with a silver star and brown base" loading="lazy" decoding="async" />
           <span>Swirl Christmas tree — silk PLA</span>
         </a>
-        <a class="tile" href="images/castle-ornament.jpg" data-caption="Castle ornament — PLA">
+        <a class="tile" href="images/castle-ornament.jpg" style="--ar: 1041/1361" data-caption="Castle ornament — PLA">
           <img src="images/castle-ornament.jpg" alt="White castle Christmas ornament hanging on a Christmas tree" loading="lazy" decoding="async" />
           <span>Castle ornament — PLA</span>
         </a>
-        <a class="tile" href="images/manta-ray-design.jpg" data-caption="Manta ray — design preview">
+        <a class="tile" href="images/manta-ray-design.jpg" style="--ar: 1600/1280" data-caption="Manta ray — design preview">
           <img src="images/manta-ray-design.jpg" alt="Multicolor blue and white manta ray 3D model, design preview" loading="lazy" decoding="async" />
           <span>Manta ray — design preview</span>
         </a>
@@ -435,6 +449,37 @@
   </div>
   <script>
     (function () {
+      function layoutPrints() {
+        var grid = document.querySelector(".gallery-prints");
+        if (!grid) return;
+        var styles = getComputedStyle(grid);
+        var gap = parseFloat(styles.rowGap) || 0;
+        grid.classList.add("is-masonry");
+        var row = parseFloat(getComputedStyle(grid).gridAutoRows) || 4;
+        grid.querySelectorAll(".tile").forEach(function (tile) {
+          var width = tile.getBoundingClientRect().width;
+          var ar = getComputedStyle(tile).getPropertyValue("--ar").trim() || "1";
+          var parts = ar.split("/").map(Number);
+          var ratio = (parts.length === 2 && parts[0] && parts[1]) ? (parts[0] / parts[1]) : 1;
+          var height = width / ratio;
+          var border = (parseFloat(getComputedStyle(tile).borderTopWidth) || 0) * 2;
+          var span = Math.max(1, Math.ceil((height + border + gap) / (row + gap)));
+          tile.style.gridRowEnd = "span " + span;
+        });
+      }
+      layoutPrints();
+      window.addEventListener("resize", layoutPrints);
+      if (window.ResizeObserver) {
+        var grid = document.querySelector(".gallery-prints");
+        if (grid) new ResizeObserver(layoutPrints).observe(grid);
+      }
+      document.querySelectorAll(".gallery-prints img").forEach(function (im) {
+        if (!im.complete) im.addEventListener("load", layoutPrints);
+      });
+      document.querySelectorAll(".gallery-prints video").forEach(function (vid) {
+        vid.addEventListener("loadedmetadata", layoutPrints);
+      });
+
       var box = document.getElementById("lightbox");
       var img = box.querySelector(".lb-img");
       var vid = box.querySelector(".lb-vid");
